@@ -70,9 +70,11 @@ mise install --yes
 corepack enable 2>/dev/null || true
 
 step "Claude Code"
-if ! command -v claude >/dev/null 2>&1; then
+# The Claude desktop app does not provide the `claude` command; this installs Claude Code (the CLI)
+if [ ! -x "$HOME/.local/bin/claude" ] && ! command -v claude >/dev/null 2>&1; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
+"$HOME/.local/bin/claude" --version 2>/dev/null || echo "WARNING: Claude Code not found in ~/.local/bin"
 
 cat <<'MSG'
 
