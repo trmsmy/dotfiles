@@ -51,8 +51,14 @@ mkdir -p "$VSC"
 ln -sfn "$DOTFILES/vscode/settings.json" "$VSC/settings.json"
 ln -sfn "$DOTFILES/vscode/keybindings.json" "$VSC/keybindings.json"
 if command -v code >/dev/null 2>&1; then
+  installed=$(code --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
   grep -v '^\s*#' "$DOTFILES/vscode/extensions.txt" | grep -v '^\s*$' | while read -r ext; do
-    code --install-extension "$ext" --force >/dev/null
+    lc=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+    if ! grep -qx "$lc" <<<"$installed"; then
+      echo "installing $ext"
+      # VS Code's CLI prints harmless Node deprecation warnings; hide them
+      code --install-extension "$ext" 2>&1 | grep -v -e DeprecationWarning -e trace-deprecation -e '^Installing extensions' >/dev/null || true
+    fi
   done
 fi
 
