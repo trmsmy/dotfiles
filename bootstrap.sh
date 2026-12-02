@@ -57,7 +57,7 @@ if command -v code >/dev/null 2>&1; then
     if ! grep -qx "$lc" <<<"$installed"; then
       echo "installing $ext"
       # VS Code's CLI prints harmless Node deprecation warnings; hide them
-      code --install-extension "$ext" 2>&1 | grep -v -e DeprecationWarning -e trace-deprecation -e '^Installing extensions' >/dev/null || true
+      code --install-extension "$ext" 2>&1 | grep -v -e DeprecationWarning -e trace-deprecation -e '^Installing extensions' -e 'was successfully installed' || true
     fi
   done
 fi
