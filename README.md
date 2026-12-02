@@ -12,7 +12,7 @@ git clone https://github.com/<you>/dotfiles ~/dotfiles   # HTTPS first; switch t
 ~/dotfiles/bootstrap.sh
 ```
 
-Then follow the manual steps it prints (SSH key in Keychain, `gh auth login`, `~/.gitconfig.local`, `aws configure sso`).
+Then follow the manual steps it prints (SSH key in Keychain, `gh auth login -s admin:public_key,admin:ssh_signing_key`, `~/.gitconfig.local`, `aws configure sso`).
 Re-run `bootstrap.sh` any time; it is idempotent.
 
 ## Layout

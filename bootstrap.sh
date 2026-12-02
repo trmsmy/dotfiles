@@ -82,7 +82,7 @@ Done. Open a NEW terminal window first so brew, mise and the new shell config lo
 Manual steps left (once per machine):
   1. ssh-keygen -t ed25519 -C "m5-pro" -f ~/.ssh/id_ed25519_github
      ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github
-  2. gh auth login
+  2. gh auth login -s admin:public_key,admin:ssh_signing_key
      gh ssh-key add ~/.ssh/id_ed25519_github.pub --title m5-pro
      gh ssh-key add ~/.ssh/id_ed25519_github.pub --title m5-pro-signing --type signing
   3. Put your name, GitHub noreply email and key in ~/.gitconfig.local (see git/gitconfig.local.example)
