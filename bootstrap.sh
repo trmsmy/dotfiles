@@ -19,7 +19,7 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 step "Brewfile"
-brew bundle --file "$DOTFILES/Brewfile"
+brew bundle --file "$DOTFILES/Brewfile" || echo "WARNING: some Brewfile items failed (see above). Continuing; re-run bootstrap after fixing."
 
 step "Neovim starter config"
 if [ ! -f "$DOTFILES/nvim/.config/nvim/init.lua" ]; then
@@ -70,7 +70,8 @@ fi
 
 cat <<'MSG'
 
-Done. Manual steps left (once per machine):
+Done. Open a NEW terminal window first so brew, mise and the new shell config load.
+Manual steps left (once per machine):
   1. ssh-keygen -t ed25519 -C "m5-pro" -f ~/.ssh/id_ed25519_github
      ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github
   2. gh auth login

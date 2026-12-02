@@ -1,5 +1,3 @@
-tap "hashicorp/tap"
-
 # ---- CLI essentials ----
 brew "git"
 brew "gh"
@@ -29,8 +27,7 @@ brew "gitleaks"
 
 # ---- AWS, Kubernetes, Terraform ----
 brew "awscli"
-brew "hashicorp/tap/terraform"
-brew "tflint"
+# terraform and tflint come from mise (see mise/.config/mise/config.toml)
 brew "kubectl"
 brew "k9s"
 brew "helm"
@@ -41,7 +38,7 @@ cask "visual-studio-code"
 cask "orbstack"
 cask "raycast"
 cask "google-chrome"
-cask "claude"
+# cask "claude"            # Claude desktop app; skip if already installed
 cask "font-jetbrains-mono-nerd-font"
 # cask "secretive"          # optional: SSH keys in the Secure Enclave
 # cask "intellij-idea-ce"   # optional: larger Java projects
