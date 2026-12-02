@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.tpl
+*.tfstate
+*.tfstate.*
+.terraform/
+.idea/
+*.swp
+.direnv/
+.claude/settings.local.json

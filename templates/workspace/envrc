@@ -1,0 +1,11 @@
+# Workspace: __NAME__  (loaded by direnv on cd; run `direnv allow` after editing)
+export WORKSPACE=__NAME__
+
+# AWS: one SSO profile per workspace (aws configure sso --profile __NAME__)
+export AWS_PROFILE=__NAME__
+
+# Kubernetes: keep this workspace's clusters separate
+export KUBECONFIG="$PWD/.kube/config"
+
+# Tokens from the macOS Keychain (store with: secret-set __NAME__-github-token)
+# export GITHUB_TOKEN=$(security find-generic-password -a "$USER" -s __NAME__-github-token -w 2>/dev/null)

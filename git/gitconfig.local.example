@@ -1,0 +1,9 @@
+# Copy to ~/.gitconfig.local (untracked) and fill in.
+[user]
+  name = Tamil
+  email = <id>+<username>@users.noreply.github.com
+  signingkey = ~/.ssh/id_ed25519_github.pub
+
+# Optional: a different email for one workspace
+# [includeIf "gitdir:~/code/<project>/"]
+#   path = ~/.gitconfig-<project>

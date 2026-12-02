@@ -1,0 +1,10 @@
+export EDITOR=nvim
+export VISUAL=nvim
+export LANG=en_US.UTF-8
+export CODE="$HOME/code"
+export PATH="$HOME/.local/bin:$PATH"
+
+HISTSIZE=100000
+SAVEHIST=100000
+HISTFILE=~/.zsh_history
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS AUTO_CD

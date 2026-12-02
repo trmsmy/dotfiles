@@ -1,0 +1,23 @@
+{
+  "editor.fontFamily": "JetBrainsMono Nerd Font",
+  "editor.fontSize": 14,
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "editor.minimap.enabled": false,
+  "editor.inlineSuggest.enabled": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "onFocusChange",
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+  "workbench.startupEditor": "none",
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[java]": { "editor.defaultFormatter": "redhat.java" },
+  "[terraform]": { "editor.defaultFormatter": "hashicorp.terraform" },
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "redhat.telemetry.enabled": false,
+  "telemetry.telemetryLevel": "off"
+}

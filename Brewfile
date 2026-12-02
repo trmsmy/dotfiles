@@ -1,0 +1,47 @@
+tap "hashicorp/tap"
+
+# ---- CLI essentials ----
+brew "git"
+brew "gh"
+brew "git-delta"
+brew "lazygit"
+brew "jq"
+brew "yq"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "bat"
+brew "eza"
+brew "zoxide"
+brew "atuin"
+brew "starship"
+brew "tmux"
+brew "neovim"
+brew "direnv"
+brew "mise"
+brew "uv"
+brew "just"
+brew "watchexec"
+brew "tlrc"
+brew "httpie"
+brew "stow"
+brew "gitleaks"
+
+# ---- AWS, Kubernetes, Terraform ----
+brew "awscli"
+brew "hashicorp/tap/terraform"
+brew "tflint"
+brew "kubectl"
+brew "k9s"
+brew "helm"
+
+# ---- Apps ----
+cask "ghostty"
+cask "visual-studio-code"
+cask "orbstack"
+cask "raycast"
+cask "google-chrome"
+cask "claude"
+cask "font-jetbrains-mono-nerd-font"
+# cask "secretive"          # optional: SSH keys in the Secure Enclave
+# cask "intellij-idea-ce"   # optional: larger Java projects

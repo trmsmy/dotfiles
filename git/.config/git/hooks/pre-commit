@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Global pre-commit: block commits that contain secrets, then run the repo's own hook if any.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --redact --no-banner || { echo "gitleaks found a possible secret. Commit blocked."; exit 1; }
+fi
+repo_hook="$(git rev-parse --git-dir)/hooks/pre-commit"
+[ -x "$repo_hook" ] && exec "$repo_hook" "$@"
+exit 0

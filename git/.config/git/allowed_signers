@@ -1,0 +1,3 @@
+# <email> <public key>, used by `git log --show-signature` to verify your own commits.
+# Fill after creating the key:
+#   echo "$(git config user.email) $(cat ~/.ssh/id_ed25519_github.pub)" >> ~/.config/git/allowed_signers

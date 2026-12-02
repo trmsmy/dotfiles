@@ -1,0 +1,15 @@
+add_newline = false
+format = "$directory$git_branch$git_status$java$python$nodejs$aws$kubernetes$terraform$cmd_duration$line_break$character"
+
+[directory]
+truncation_length = 3
+
+[aws]
+format = '[$symbol($profile)(\($region\))]($style) '
+
+[kubernetes]
+disabled = false
+format = '[⎈ $context]($style) '
+
+[cmd_duration]
+min_time = 2000
