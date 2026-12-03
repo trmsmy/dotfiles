@@ -20,7 +20,7 @@ Re-run `bootstrap.sh` any time; it is idempotent.
 | Path | What | Lands in |
 | --- | --- | --- |
 | `Brewfile` | CLI tools and apps | `brew bundle` |
-| `macos/defaults.sh` | System settings, Touch ID for sudo | run directly |
+| `macos/defaults.sh` | System settings, Rectangle shortcut, Touch ID for sudo | run directly |
 | `zsh/` | `.zshrc` loader + `~/.config/zsh/*.zsh` (aliases, `wt`, `newws`, `secret`) | `~` via stow |
 | `git/` | `.gitconfig`, global ignore, gitleaks pre-commit hook | `~` via stow |
 | `ssh/` | `~/.ssh/config` (no keys) | `~` via stow |
