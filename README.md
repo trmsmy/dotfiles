@@ -15,6 +15,14 @@ git clone https://github.com/<you>/dotfiles ~/dotfiles   # HTTPS first; switch t
 Then follow the manual steps it prints (SSH key in Keychain, `gh auth login -s admin:public_key,admin:ssh_signing_key`, `~/.gitconfig.local`, `aws configure sso`).
 Re-run `bootstrap.sh` any time; it is idempotent.
 
+## Keep in sync
+
+```bash
+~/dotfiles/sync.sh   # git pull --ff-only, then re-run bootstrap.sh
+```
+
+Run it after merging changes on GitHub, or on another Mac to pick them up.
+
 ## Layout
 
 | Path | What | Lands in |
