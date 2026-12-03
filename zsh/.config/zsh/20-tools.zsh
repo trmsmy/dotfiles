@@ -1,5 +1,7 @@
 # Completions
 autoload -Uz compinit && compinit -C
+# Case-insensitive Tab completion: "doc<Tab>" matches Documents
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # Tool hooks (each guarded so a missing tool never breaks the shell)
 command -v mise     >/dev/null && eval "$(mise activate zsh)"
