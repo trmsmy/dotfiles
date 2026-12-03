@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Idempotent setup for a new Mac. Safe to re-run.
 set -euo pipefail
-DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+DOTFILES="$(cd "$(dirname "$0")" && pwd -P)"
 STOW_PACKAGES=(zsh git ssh ghostty starship mise nvim claude)
 
 step() { printf "\n\033[1;34m==> %s\033[0m\n" "$1"; }
@@ -34,13 +34,17 @@ step "Symlink configs with stow"
 mkdir -p "$HOME/.ssh" "$HOME/.config" "$HOME/.claude" "$HOME/code"
 chmod 700 "$HOME/.ssh"
 for pkg in "${STOW_PACKAGES[@]}"; do
-  # Move aside any real file that would block a symlink
-  (cd "$DOTFILES/$pkg" && find . -type f | sed 's|^\./||') | while read -r f; do
+  # Move aside any real file that would block a symlink.
+  # Skip targets that already live inside this repo: stow links whole folders
+  # (e.g. ~/.config/zsh -> dotfiles/zsh/.config/zsh), so a path under such a
+  # link is the repo file itself and must never be renamed.
+  (cd "$DOTFILES/$pkg" && find . -type f ! -name '*.backup.*' ! -name '.stow-local-ignore' | sed 's|^\./||') | while read -r f; do
     target="$HOME/$f"
-    if [ -e "$target" ] && [ ! -L "$target" ]; then
-      mv "$target" "$target.backup.$(date +%Y%m%d%H%M%S)"
-      echo "backed up $target"
-    fi
+    [ -e "$target" ] && [ ! -L "$target" ] || continue
+    target_dir="$(cd "$(dirname "$target")" && pwd -P)"
+    case "$target_dir/" in "$DOTFILES"/*) continue ;; esac
+    mv "$target" "$target.backup.$(date +%Y%m%d%H%M%S)"
+    echo "backed up $target"
   done
   stow --dir "$DOTFILES" --target "$HOME" --restow "$pkg"
 done
