@@ -37,6 +37,7 @@ cask "ghostty"
 cask "visual-studio-code"
 cask "orbstack"
 cask "raycast"
+cask "rectangle"         # window snapping (free version)
 cask "google-chrome"
 # cask "claude"            # Claude desktop app; skip if already installed
 cask "font-jetbrains-mono-nerd-font"
