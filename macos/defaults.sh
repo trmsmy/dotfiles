@@ -35,6 +35,13 @@ defaults write com.apple.screencapture disable-shadow -bool true
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
+# Rectangle: Maximize on Ctrl+Opt+Return (keyCode 36 = Return, 786432 = Ctrl 262144 + Opt 524288)
+# Quit Rectangle first so it doesn't overwrite the change, then reopen it if it was running.
+rectangle_was_running=false
+if pgrep -xq Rectangle; then rectangle_was_running=true; osascript -e 'quit app "Rectangle"' || true; sleep 1; fi
+defaults write com.knollsoft.Rectangle maximize -dict-add keyCode -float 36 modifierFlags -float 786432
+if $rectangle_was_running; then open -a Rectangle; fi
+
 # Touch ID for sudo (survives macOS updates via sudo_local)
 if [ ! -f /etc/pam.d/sudo_local ] || ! grep -q '^auth.*pam_tid.so' /etc/pam.d/sudo_local; then
   echo "Enabling Touch ID for sudo (asks for your password once)"
